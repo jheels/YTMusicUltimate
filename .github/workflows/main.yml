@@ -57,6 +57,10 @@ jobs:
       - name: Install Dependencies
         run: |
           brew unlink openssl@1.1 || true
+          openssl_link="$(brew --prefix)/bin/openssl"
+          if [ -L "$openssl_link" ] && [[ "$(readlink "$openssl_link")" == *openssl@1.1* ]]; then
+            rm "$openssl_link"
+          fi
           brew install make ldid
       - name: Set PATH environment variables
         run: |
